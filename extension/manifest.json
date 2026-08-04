@@ -1,0 +1,86 @@
+{
+  "manifest_version": 3,
+  "name": "IDM Clone Downloader",
+  "version": "2.0.0",
+  "description": "Real IDM-style downloader: intercepts ALL file downloads, YouTube, Dailymotion, TikTok, Rapidgator and 1000+ sites.",
+
+  "permissions": [
+    "activeTab",
+    "contextMenus",
+    "storage",
+    "tabs",
+    "notifications",
+    "downloads",
+    "cookies",
+    "webNavigation",
+    "webRequest",
+    "alarms",
+    "scripting"
+  ],
+
+  "host_permissions": [
+    "http://localhost:6677/*",
+    "http://127.0.0.1:6677/*",
+    "<all_urls>"
+  ],
+
+  "background": {
+    "service_worker": "background.js"
+  },
+
+  "content_scripts": [
+    {
+      "matches": [
+        "*://www.youtube.com/*",
+        "*://youtube.com/*",
+        "*://m.youtube.com/*",
+        "*://youtu.be/*",
+        "*://www.dailymotion.com/*",
+        "*://dailymotion.com/*",
+        "*://dai.ly/*",
+        "*://*.vimeo.com/*",
+        "*://*.tiktok.com/*",
+        "*://*.facebook.com/*",
+        "*://*.fb.watch/*",
+        "*://*.instagram.com/*",
+        "*://*.twitter.com/*",
+        "*://*.x.com/*",
+        "*://*.twitch.tv/*",
+        "*://*.reddit.com/*",
+        "*://v.redd.it/*"
+      ],
+      "js": ["video-panel.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["<all_urls>"],
+      "js": ["catch.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "IDM Clone Downloader",
+    "default_icon": {
+      "16":  "icons/icon16.png",
+      "48":  "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+
+  "icons": {
+    "16":  "icons/icon16.png",
+    "48":  "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+
+  "web_accessible_resources": [
+    {
+      "resources": ["icons/*.png"],
+      "matches":   ["<all_urls>"]
+    }
+  ]
+}

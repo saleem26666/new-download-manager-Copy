@@ -1,0 +1,213 @@
+/* IDM Clone – injected styles */
+
+/* ── Download bar (YouTube & media sites) ──────────────────────────── */
+#idm-clone-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  margin: 8px 0;
+  background: linear-gradient(135deg, #13151a 0%, #1e2130 100%);
+  border: 1px solid #2563eb44;
+  border-radius: 10px;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 13px;
+  flex-wrap: wrap;
+  box-shadow: 0 2px 12px #0006;
+  animation: idm-fade-in 0.25s ease;
+  position: relative;
+  z-index: 9999;
+}
+
+@keyframes idm-fade-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.idm-logo {
+  color: #60a5fa;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.3px;
+  margin-right: 4px;
+  white-space: nowrap;
+}
+
+.idm-logo svg {
+  vertical-align: middle;
+  margin-right: 4px;
+}
+
+.idm-divider {
+  width: 1px;
+  height: 20px;
+  background: #2e3340;
+  margin: 0 4px;
+}
+
+/* Quality buttons */
+.idm-btn {
+  background: #2a2f3d;
+  color: #c8cdd8;
+  border: 1px solid #3d4455;
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+  font-family: inherit;
+}
+
+.idm-btn:hover {
+  background: #2563eb;
+  color: #fff;
+  border-color: #2563eb;
+  transform: translateY(-1px);
+}
+
+.idm-btn:active {
+  transform: translateY(0);
+}
+
+.idm-btn.idm-best {
+  background: #2563eb;
+  color: #fff;
+  border-color: #2563eb;
+  font-weight: 600;
+}
+
+.idm-btn.idm-best:hover {
+  background: #1d4ed8;
+}
+
+.idm-btn.idm-mp3 {
+  background: #7c3aed22;
+  color: #a78bfa;
+  border-color: #7c3aed44;
+}
+
+.idm-btn.idm-mp3:hover {
+  background: #7c3aed;
+  color: #fff;
+  border-color: #7c3aed;
+}
+
+.idm-status {
+  color: #4ade80;
+  font-size: 12px;
+  margin-left: 4px;
+  animation: idm-fade-in 0.2s ease;
+}
+
+.idm-status.error {
+  color: #f87171;
+}
+
+/* ── Hover badge on video elements ──────────────────────────────────── */
+.idm-hover-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 9999;
+  background: rgba(19, 21, 26, 0.92);
+  color: #60a5fa;
+  border: 1px solid #2563eb66;
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: "Segoe UI", Arial, sans-serif;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  backdrop-filter: blur(4px);
+  transition: all 0.15s;
+  pointer-events: all;
+  user-select: none;
+}
+
+.idm-hover-badge:hover {
+  background: #2563eb;
+  color: #fff;
+  border-color: #2563eb;
+}
+
+/* ── Toast notification ──────────────────────────────────────────────── */
+.idm-toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 2147483647;
+  background: #1e2130;
+  color: #e0e4ed;
+  border: 1px solid #2563eb44;
+  border-radius: 10px;
+  padding: 12px 18px;
+  font-size: 13px;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 20px #0008;
+  animation: idm-slide-in 0.3s ease;
+  max-width: 320px;
+}
+
+.idm-toast.success { border-color: #4ade8066; }
+.idm-toast.error   { border-color: #f8717166; }
+.idm-toast.warning { border-color: #fbbf2466; }
+
+@keyframes idm-slide-in {
+  from { opacity: 0; transform: translateX(30px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes idm-slide-out {
+  from { opacity: 1; transform: translateX(0); }
+  to   { opacity: 0; transform: translateX(30px); }
+}
+
+/* ── File intercept bar ──────────────────────────────────────────────── */
+.idm-file-banner {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 2147483646;
+  background: #13151a;
+  border-top: 2px solid #2563eb;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 13px;
+  color: #e0e4ed;
+  box-shadow: 0 -4px 20px #0006;
+  animation: idm-fade-in 0.2s ease;
+}
+
+.idm-file-banner .idm-filename {
+  flex: 1;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #60a5fa;
+}
+
+.idm-file-banner .idm-btn { font-size: 12px; }
+.idm-file-banner .idm-close {
+  background: transparent;
+  border: none;
+  color: #6b7280;
+  cursor: pointer;
+  font-size: 16px;
+  padding: 0 4px;
+  line-height: 1;
+}
+.idm-file-banner .idm-close:hover { color: #e0e4ed; }
